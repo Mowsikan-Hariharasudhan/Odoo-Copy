@@ -15,7 +15,16 @@ import Navbar from './components/Navbar';
 
 const ProtectedRoute = ({ children }) => {
   const { user, loading } = useAuth();
-  if (loading) return <div className="flex h-screen items-center justify-center">Loading...</div>;
+  if (loading) return (
+    <div className="flex h-screen items-center justify-center bg-background">
+      <div className="relative">
+        <div className="h-24 w-24 rounded-[2rem] border-4 border-primary/20 animate-pulse-slow"></div>
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="h-12 w-12 rounded-2xl bg-primary animate-float shadow-glow-blue"></div>
+        </div>
+      </div>
+    </div>
+  );
   return user ? children : <Navigate to="/login" />;
 };
 
@@ -23,7 +32,7 @@ function App() {
   return (
     <AuthProvider>
       <Router>
-        <div className="min-h-screen bg-slate-50">
+        <div className="min-h-screen bg-background transition-colors duration-500">
           <Routes>
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
@@ -31,7 +40,7 @@ function App() {
             <Route path="*" element={
               <ProtectedRoute>
                 <Navbar />
-                <div className="container mx-auto px-4 py-8">
+                <div className="container mx-auto px-4 pt-32 pb-20">
                   <Routes>
                     <Route path="/" element={<Navigate to="/dashboard" />} />
                     <Route path="/dashboard" element={<Dashboard />} />

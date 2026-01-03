@@ -8,58 +8,57 @@ export default {
         extend: {
             colors: {
                 primary: {
-                    DEFAULT: '#3b82f6', // Bright Blue
-                    50: '#eff6ff',
-                    100: '#dbeafe',
-                    200: '#bfdbfe',
-                    300: '#93c5fd',
-                    400: '#60a5fa',
-                    500: '#3b82f6',
-                    600: '#2563eb',
-                    700: '#1d4ed8',
-                    800: '#1e40af',
-                    900: '#1e3a8a',
+                    DEFAULT: '#0ea5e9', // Sky Blue
+                    50: '#f0f9ff',
+                    100: '#e0f2fe',
+                    200: '#bae6fd',
+                    300: '#7dd3fc',
+                    400: '#38bdf8',
+                    500: '#0ea5e9',
+                    600: '#0284c7',
+                    700: '#0369a1',
                 },
                 secondary: {
-                    DEFAULT: '#f472b6', // Pink
-                    50: '#fdf2f8',
-                    100: '#fce7f3',
-                    200: '#fbcfe8',
-                    300: '#f9a8d4',
-                    400: '#f472b6',
-                    500: '#ec4899',
-                    600: '#db2777',
-                    700: '#be185d',
-                    800: '#9d174d',
-                    900: '#831843',
+                    DEFAULT: '#f43f5e', // Coral/Rose
+                    light: '#fff1f2',
+                    border: '#ffe4e6',
                 },
                 accent: {
-                    DEFAULT: '#8b5cf6', // Violet
-                    50: '#f5f3ff',
-                    100: '#ede9fe',
-                    200: '#ddd6fe',
-                    300: '#c4b5fd',
-                    400: '#a78bfa',
-                    500: '#8b5cf6',
-                    600: '#7c3aed',
-                    700: '#6d28d9',
-                    800: '#5b21b6',
-                    900: '#4c1d95',
+                    DEFAULT: '#f59e0b', // Amber/Sunset
+                    light: '#fef3c7',
+                },
+                background: {
+                    DEFAULT: '#f8fafc', // Light Slate
+                    alt: '#f1f5f9',
                 },
                 surface: {
-                    50: '#f8fafc',
-                    100: '#f1f5f9',
-                    200: '#e2e8f0',
-                    300: '#cbd5e1',
-                    400: '#94a3b8',
+                    DEFAULT: '#ffffff',
+                    light: '#f8fafc',
+                    border: '#e2e8f0',
                 }
             },
             fontFamily: {
                 sans: ['Outfit', 'Inter', 'system-ui', 'sans-serif'],
             },
             boxShadow: {
-                'premium': '0 10px 40px -10px rgba(0,0,0,0.05)',
-                'premium-hover': '0 20px 50px -12px rgba(0,0,0,0.1)',
+                'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
+                'layered': '0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)',
+                'glow-blue': '0 0 20px rgba(14, 165, 233, 0.3)',
+                'glow-rose': '0 0 20px rgba(244, 63, 94, 0.3)',
+            },
+            backdropBlur: {
+                xs: '2px',
+            },
+            animation: {
+                'pulse-slow': 'pulse 6s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                'float': 'float 6s ease-in-out infinite',
+                'bounce-slow': 'bounce 3s infinite',
+            },
+            keyframes: {
+                float: {
+                    '0%, 100%': { transform: 'translateY(0)' },
+                    '50%': { transform: 'translateY(-15px)' },
+                }
             }
         },
     },

@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Search, MapPin, Plus } from 'lucide-react';
+import { Search, MapPin, Plus, Star, Compass, ArrowUpRight, TrendingUp, History, Calendar, Globe, Sparkles } from 'lucide-react';
 import api from '../api/axios';
 
 const Dashboard = () => {
@@ -37,31 +37,46 @@ const Dashboard = () => {
     }, []);
 
     return (
-        <div className="space-y-16 pb-20">
+        <div className="space-y-24 pb-20 pt-10">
             {/* Hero Section */}
-            <div className="relative h-[450px] w-full rounded-[2.5rem] overflow-hidden shadow-2xl group">
+            <div className="relative h-[700px] w-full rounded-[4.5rem] overflow-hidden group border border-white shadow-layered bg-white">
                 <img
-                    src="https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?auto=format&fit=crop&w=1200&q=80"
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80"
+                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-[4s] group-hover:scale-110"
                     alt="Hero"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent"></div>
-                <div className="absolute inset-0 flex flex-col items-center justify-center text-center p-8">
-                    <h1 className="text-5xl md:text-7xl font-black text-white mb-6 tracking-tight drop-shadow-2xl">
-                        Your Next Chapter <br /><span className="text-primary-400">Starts Here</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-white via-white/30 to-transparent"></div>
+                <div className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-white/40 to-transparent"></div>
+
+                {/* Floating Ornaments */}
+                <div className="absolute top-20 left-20 h-24 w-24 bg-white/20 backdrop-blur-md rounded-3xl border border-white/30 animate-float shadow-2xl hidden lg:flex items-center justify-center text-white">
+                    <Globe size={40} className="animate-spin-slow" />
+                </div>
+                <div className="absolute top-40 right-40 h-16 w-16 bg-white/20 backdrop-blur-md rounded-2xl border border-white/30 animate-pulse-slow shadow-2xl hidden lg:flex items-center justify-center text-white">
+                    <Sparkles size={24} />
+                </div>
+
+                <div className="absolute inset-x-0 bottom-0 p-12 md:p-32 flex flex-col items-center text-center">
+                    <div className="mb-10 inline-flex items-center px-8 py-3 rounded-2xl bg-white/90 backdrop-blur-md border border-white shadow-soft text-primary text-[10px] font-black tracking-[0.4em] uppercase">
+                        <TrendingUp size={16} className="mr-3 text-secondary animate-pulse" />
+                        Next Gen Planetary Itineraries
+                    </div>
+                    <h1 className="text-7xl md:text-[10rem] font-black text-slate-800 mb-14 tracking-tighter leading-[0.8] selection:bg-primary selection:text-white">
+                        Chart Your <br />
+                        <span className="text-gradient drop-shadow-2xl">Azure Horizon</span>
                     </h1>
-                    <form onSubmit={handleSearch} className="w-full max-w-2xl relative group/search">
-                        <div className="absolute inset-0 bg-white/10 backdrop-blur-md rounded-2xl -m-1 opacity-0 group-focus-within/search:opacity-100 transition-opacity duration-300"></div>
-                        <div className="relative flex items-center bg-white rounded-2xl px-6 py-5 shadow-2xl">
-                            <Search className="text-primary mr-4" size={28} />
+
+                    <form onSubmit={handleSearch} className="w-full max-w-4xl relative z-20">
+                        <div className="relative flex items-center bg-white/80 backdrop-blur-2xl border-4 border-slate-50/50 rounded-[3rem] px-10 py-6 shadow-layered transition-all duration-700 focus-within:border-primary/20 focus-within:shadow-glow-blue focus-within:scale-[1.02] focus-within:bg-white">
+                            <Compass className="text-primary mr-6 animate-spin-slow" size={40} />
                             <input
-                                placeholder="Search cities, activities, or countries..."
-                                className="bg-transparent border-none focus:outline-none w-full text-xl font-medium text-slate-800 placeholder:text-slate-400"
+                                placeholder="Enter your next coordinates..."
+                                className="bg-transparent border-none focus:outline-none w-full text-3xl font-black text-slate-800 placeholder:text-slate-300 tracking-tight"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                             />
-                            <button type="submit" className="bg-primary text-white p-3 rounded-xl ml-2 shadow-lg hover:bg-primary-600 transition-colors">
-                                <Search size={24} />
+                            <button type="submit" className="bg-primary text-white h-20 w-24 rounded-[1.5rem] ml-6 shadow-glow-blue hover:bg-primary-600 active:scale-95 transition-all flex items-center justify-center group/btn">
+                                <Search size={32} className="group-hover/btn:scale-110 transition-transform" />
                             </button>
                         </div>
                     </form>
@@ -69,38 +84,50 @@ const Dashboard = () => {
             </div>
 
             {/* Suggestions Section */}
-            <section>
-                <div className="flex items-end justify-between mb-8">
+            <section className="relative px-4">
+                <div className="glow-primary -top-40 -right-40"></div>
+                <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
                     <div>
-                        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Top Discoveries</h2>
-                        <p className="text-slate-500 font-medium">Handpicked destinations for your style</p>
+                        <div className="flex items-center text-secondary font-black uppercase tracking-[0.3em] text-xs mb-4">
+                            <Globe size={16} className="mr-2" />
+                            Curated Sectors
+                        </div>
+                        <h2 className="text-5xl md:text-6xl font-black text-slate-800 tracking-tighter">Prime Destinations</h2>
                     </div>
-                    <div className="flex bg-white p-1.5 rounded-2xl shadow-premium border border-slate-100">
+                    <div className="flex bg-slate-100 p-1.5 rounded-3xl border border-slate-200 shadow-inner">
                         {['Europe', 'Asia', 'Americas'].map((region) => (
                             <button
                                 key={region}
                                 onClick={() => setActiveRegion(region)}
-                                className={`px-5 py-2 rounded-xl text-sm font-bold transition-all ${activeRegion === region ? 'bg-primary text-white shadow-lg shadow-primary/20' : 'text-slate-500 hover:bg-slate-50'}`}
+                                className={`px-8 py-3 rounded-[1.25rem] text-sm font-black tracking-widest uppercase transition-all ${activeRegion === region ? 'bg-white text-primary shadow-soft' : 'text-slate-500 hover:text-primary hover:bg-white/50'}`}
                             >
                                 {region}
                             </button>
                         ))}
                     </div>
                 </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
                     {suggestions.filter(s => s.region === activeRegion).map((city) => (
-                        <Link to={`/search?q=${encodeURIComponent(city.name)}`} key={city.id} className="card-premium group overflow-hidden cursor-pointer">
-                            <div className="h-56 relative overflow-hidden">
-                                <img src={city.img} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" alt={city.name} />
-                                <div className="absolute top-4 right-4 bg-white/90 backdrop-blur-md px-3 py-1 rounded-full text-xs font-black text-primary flex items-center shadow-lg">
-                                    ★ {city.rating}
+                        <Link to={`/search?q=${encodeURIComponent(city.name)}`} key={city.id} className="card-premium group relative flex flex-col h-full bg-white">
+                            <div className="relative h-80 overflow-hidden">
+                                <img src={city.img} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-125" alt={city.name} />
+                                <div className="absolute inset-0 bg-gradient-to-t from-white via-transparent to-transparent opacity-0 group-hover:opacity-40 transition-opacity"></div>
+                                <div className="absolute top-6 right-6 bg-white/90 backdrop-blur-md px-4 py-2 rounded-2xl text-sm font-black text-slate-800 flex items-center shadow-soft border border-white">
+                                    <Star size={16} className="text-primary fill-primary mr-2" />
+                                    {city.rating}
                                 </div>
                             </div>
-                            <div className="p-6">
-                                <h3 className="font-extrabold text-xl mb-1 text-slate-800 group-hover:text-primary transition-colors">{city.name}</h3>
-                                <div className="flex items-center justify-between">
-                                    <p className="text-primary-600 font-black text-sm">{city.cost}</p>
-                                    <span className="text-slate-400 text-xs font-bold uppercase tracking-widest">Explore</span>
+                            <div className="p-10 flex-grow flex flex-col justify-between">
+                                <div className="flex items-center justify-between mb-6">
+                                    <h3 className="font-black text-3xl text-slate-800 group-hover:text-primary transition-colors tracking-tight">{city.name}</h3>
+                                    <div className="h-12 w-12 rounded-2xl bg-primary/5 flex items-center justify-center text-primary transform group-hover:-rotate-12 transition-all">
+                                        <ArrowUpRight size={24} />
+                                    </div>
+                                </div>
+                                <div className="flex items-center justify-between pt-6 border-t border-slate-50">
+                                    <p className="text-primary font-black text-xl">{city.cost}</p>
+                                    <span className="text-slate-400 text-xs font-black uppercase tracking-[0.2em] group-hover:text-primary transition-colors">Launch Odyssey</span>
                                 </div>
                             </div>
                         </Link>
@@ -108,47 +135,59 @@ const Dashboard = () => {
                 </div>
             </section>
 
-            {/* Previous Trips Section */}
-            <section className="relative">
-                <div className="absolute left-0 top-0 w-24 h-24 bg-primary/5 rounded-full blur-3xl -z-10"></div>
-                <div className="flex items-center justify-between mb-8">
+            {/* Recent Trips Section */}
+            <section className="relative px-4">
+                <div className="glow-secondary -bottom-40 -left-40"></div>
+                <div className="flex flex-col md:flex-row md:items-center justify-between mb-16 gap-8">
                     <div>
-                        <h2 className="text-3xl font-black text-slate-900 tracking-tight">Recent Adventures</h2>
-                        <p className="text-slate-500 font-medium">Pickup where you left off</p>
+                        <div className="flex items-center text-primary font-black uppercase tracking-[0.3em] text-xs mb-4">
+                            <History size={16} className="mr-2" />
+                            Expedition Log
+                        </div>
+                        <h2 className="text-5xl md:text-6xl font-black text-slate-800 tracking-tighter">Your Adventures</h2>
                     </div>
-                    <Link to="/trips/new" className="btn-primary flex items-center">
-                        <Plus size={20} className="mr-2" /> Plan New Trip
+                    <Link to="/trips/new" className="btn-primary">
+                        <Plus size={24} className="mr-2" />
+                        Plan New Trip
                     </Link>
                 </div>
+
                 {trips.length > 0 ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
                         {trips.map(trip => (
-                            <div key={trip.id} className="card-premium group overflow-hidden">
-                                <div className="h-48 bg-primary-100 relative overflow-hidden flex items-center justify-center">
-                                    <MapPin size={40} className="text-primary-300 transform group-hover:scale-125 transition-transform duration-500" />
-                                    {trip.cover_image && <img src={trip.cover_image} className="absolute inset-0 w-full h-full object-cover" alt="" />}
+                            <div key={trip.id} className="card-premium group bg-white border-2 border-transparent hover:border-primary/10">
+                                <div className="h-64 bg-slate-50 relative overflow-hidden flex items-center justify-center">
+                                    {trip.cover_image ? (
+                                        <img src={trip.cover_image} className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" alt="" />
+                                    ) : (
+                                        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5"></div>
+                                    )}
+                                    <div className="relative z-10 h-20 w-20 rounded-3xl bg-white/30 backdrop-blur-md border border-white flex items-center justify-center text-white/50 group-hover:scale-125 transition-all duration-500">
+                                        <MapPin size={32} className="text-primary" />
+                                    </div>
                                 </div>
-                                <div className="p-6">
-                                    <h3 className="text-2xl font-black mb-2 text-slate-800 tracking-tight group-hover:text-primary transition-colors">{trip.title}</h3>
-                                    <p className="text-slate-400 text-sm font-bold flex items-center mb-6 uppercase tracking-wider">
-                                        {new Date(trip.start_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} — {new Date(trip.end_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
-                                    </p>
-                                    <Link to={`/trips/${trip.id}/itinerary`} className="btn-secondary w-full inline-block text-center !py-3">
-                                        View Details
+                                <div className="p-10">
+                                    <h3 className="text-3xl font-black mb-4 text-slate-800 tracking-tighter group-hover:text-primary transition-colors leading-tight">{trip.title}</h3>
+                                    <div className="flex items-center text-slate-400 text-sm font-black uppercase tracking-widest mb-10">
+                                        <Calendar size={16} className="mr-2 text-primary" />
+                                        {new Date(trip.start_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} – {new Date(trip.end_date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}
+                                    </div>
+                                    <Link to={`/trips/${trip.id}/itinerary`} className="btn-secondary w-full uppercase tracking-[0.2em] text-sm py-5">
+                                        Resume Odyssey
                                     </Link>
                                 </div>
                             </div>
                         ))}
                     </div>
                 ) : (
-                    <div className="glass-card rounded-[2.5rem] p-20 text-center border-dashed border-2 border-slate-200">
-                        <div className="h-24 w-24 bg-primary-50 rounded-full flex items-center justify-center mx-auto mb-6">
-                            <MapPin size={48} className="text-primary" />
+                    <div className="bg-white rounded-[4rem] p-24 text-center border-2 border-dashed border-slate-200 shadow-soft">
+                        <div className="h-28 w-28 bg-primary/5 rounded-[2rem] flex items-center justify-center mx-auto mb-10">
+                            <MapPin size={56} className="text-primary" />
                         </div>
-                        <h3 className="text-2xl font-black text-slate-900 mb-2">No trips planned yet</h3>
-                        <p className="text-slate-500 mb-8 max-w-sm mx-auto">The world is a big place. Start planning your first adventure now!</p>
-                        <Link to="/trips/new" className="btn-primary px-10">
-                            Create Your First Trip
+                        <h3 className="text-5xl font-black text-slate-800 mb-6 tracking-tighter">No Active Expeditions</h3>
+                        <p className="text-slate-500 mb-12 max-w-lg mx-auto text-xl font-medium leading-relaxed">The horizon is beckoning. Start your first journey today and chart a course for something extraordinary.</p>
+                        <Link to="/trips/new" className="btn-primary px-14 py-6 text-xl mx-auto shadow-layered">
+                            Start Journey
                         </Link>
                     </div>
                 )}

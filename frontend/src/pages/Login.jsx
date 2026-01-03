@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { LogIn, User, Lock, AlertCircle, ArrowRight } from 'lucide-react';
 
 const Login = () => {
     const [username, setUsername] = useState('');
@@ -15,72 +16,86 @@ const Login = () => {
             await login(username, password);
             navigate('/dashboard');
         } catch (err) {
-            setError('Invalid username or password');
+            setError('The credentials provided do not match our records.');
         }
     };
 
     return (
-        <div className="flex min-h-screen items-center justify-center bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary-100 via-white to-surface-100 px-4 py-20 relative overflow-hidden">
-            {/* Background Decorations */}
-            <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-primary-100/50 blur-3xl animate-float"></div>
-            <div className="absolute bottom-[-10%] left-[-10%] w-[30%] h-[30%] rounded-full bg-secondary-100/40 blur-3xl animate-float" style={{ animationDelay: '-3s' }}></div>
+        <div className="flex min-h-screen items-center justify-center bg-background px-4 py-20 relative overflow-hidden">
+            <div className="glow-primary -top-20 -left-20"></div>
+            <div className="glow-secondary -bottom-20 -right-20"></div>
 
-            <div className="w-full max-w-md relative z-10">
-                <div className="glass-card rounded-[2.5rem] p-10 backdrop-blur-2xl border-white/60">
-                    <div className="mb-10 text-center">
-                        <div className="mx-auto mb-6 h-28 w-28 rounded-3xl bg-gradient-to-br from-primary-500 to-indigo-600 flex items-center justify-center text-white shadow-2xl shadow-primary/20 rotate-6 transform hover:rotate-0 transition-all duration-500">
-                            <span className="text-4xl font-black italic tracking-tighter">GT</span>
+            <div className="w-full max-w-lg relative z-10 animate-in fade-in slide-in-from-bottom-8 duration-700">
+                <div className="bg-white rounded-[3rem] p-12 shadow-layered border border-white relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16"></div>
+
+                    <div className="mb-12">
+                        <div className="flex items-center space-x-4 mb-4">
+                            <div className="h-14 w-14 rounded-2xl bg-primary flex items-center justify-center text-white shadow-glow-blue transform rotate-6">
+                                <span className="text-2xl font-black italic">GT</span>
+                            </div>
+                            <div>
+                                <h1 className="text-4xl font-black tracking-tighter text-slate-800 leading-tight">
+                                    Member <span className="text-primary">Portal</span>
+                                </h1>
+                                <p className="text-slate-500 font-medium">Coordinate your next expedition</p>
+                            </div>
                         </div>
-                        <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 mb-2">Welcome Back</h1>
-                        <p className="text-slate-500">Sign in to continue your adventure</p>
                     </div>
 
                     {error && (
-                        <div className="mb-6 rounded-2xl bg-red-50/50 border border-red-100 p-4 text-sm text-red-600 animate-in fade-in slide-in-from-top-4 duration-300">
-                            <div className="flex items-center">
-                                <span className="mr-2 font-bold">!</span> {error}
-                            </div>
+                        <div className="mb-8 rounded-2xl bg-rose-50 border border-rose-100 p-5 text-sm text-rose-600 animate-in shake duration-500 flex items-center">
+                            <AlertCircle size={20} className="mr-3 shrink-0" />
+                            <p className="font-bold">{error}</p>
                         </div>
                     )}
 
-                    <form onSubmit={handleSubmit} className="space-y-5">
-                        <div className="space-y-2">
-                            <label className="text-sm font-semibold text-slate-700 ml-1">Username</label>
-                            <input
-                                type="text"
-                                placeholder="Enter your username"
-                                className="input-field"
-                                value={username}
-                                onChange={(e) => setUsername(e.target.value)}
-                                required
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <div className="flex justify-between items-center px-1">
-                                <label className="text-sm font-semibold text-slate-700">Password</label>
-                                <button type="button" className="text-xs font-semibold text-primary-600 hover:text-primary-700">Forgot?</button>
+                    <form onSubmit={handleSubmit} className="space-y-8">
+                        <div className="space-y-3">
+                            <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] ml-1">Universal Identifier</label>
+                            <div className="relative group">
+                                <User className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" size={20} />
+                                <input
+                                    type="text"
+                                    placeholder="Username"
+                                    className="input-field !pl-16 bg-slate-50 border-2 border-transparent focus:bg-white focus:border-primary/20"
+                                    value={username}
+                                    onChange={(e) => setUsername(e.target.value)}
+                                    required
+                                />
                             </div>
-                            <input
-                                type="password"
-                                placeholder="••••••••"
-                                className="input-field"
-                                value={password}
-                                onChange={(e) => setPassword(e.target.value)}
-                                required
-                            />
+                        </div>
+
+                        <div className="space-y-3">
+                            <div className="flex justify-between items-center px-1">
+                                <label className="text-xs font-black text-slate-400 uppercase tracking-[0.2em]">Security Key</label>
+                                <button type="button" className="text-xs font-black text-primary hover:underline uppercase tracking-widest">Reset?</button>
+                            </div>
+                            <div className="relative group">
+                                <Lock className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors" size={20} />
+                                <input
+                                    type="password"
+                                    placeholder="••••••••"
+                                    className="input-field !pl-16 bg-slate-50 border-2 border-transparent focus:bg-white focus:border-primary/20"
+                                    value={password}
+                                    onChange={(e) => setPassword(e.target.value)}
+                                    required
+                                />
+                            </div>
                         </div>
 
                         <button
                             type="submit"
-                            className="btn-primary w-full py-4 text-lg mt-4 shadow-xl shadow-primary/30"
+                            className="btn-primary w-full !py-5 text-xl font-black flex items-center justify-center space-x-3 group"
                         >
-                            Log In
+                            <span>Initialize Session</span>
+                            <ArrowRight size={24} className="group-hover:translate-x-1 transition-transform" />
                         </button>
                     </form>
 
-                    <div className="mt-10 text-center">
-                        <p className="text-slate-500 text-sm">
-                            Don't have an account? <Link to="/register" className="font-bold text-primary-600 hover:text-primary-700 transition-colors">Create one now</Link>
+                    <div className="mt-12 pt-8 border-t border-slate-50 text-center">
+                        <p className="text-slate-500 font-medium">
+                            New Explorer? <Link to="/register" className="font-black text-primary hover:text-primary-600 transition-colors">Apply for Account</Link>
                         </p>
                     </div>
                 </div>
